@@ -1,0 +1,355 @@
+:root {
+  --bg1: #ffdde1;
+  --bg2: #ffe6f0;
+  --accent: #ff6b81;
+  --card: rgba(255, 255, 255, 0.9);
+  --counter-bg: linear-gradient(135deg, #fff0f2, #fff6fb);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  background: linear-gradient(120deg, var(--bg1), var(--bg2));
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px 18px 20px;
+  padding-top: calc(20px + env(safe-area-inset-top));
+  animation: fadeIn 700ms ease both;
+}
+.header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: var(--accent);
+  font-family: "Playfair Display", serif;
+}
+.subtitle {
+  margin: 6px 0 0;
+  color: #444;
+  font-weight: 500;
+}
+.hero {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hero-text {
+  flex: 1;
+  min-width: 240px;
+}
+.hero-text h2 {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+}
+.hero-text p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+.counter-card {
+  background: var(--counter-bg);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
+  min-width: 300px;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+.counter-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+.counter-card h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.counter-column {
+  text-align: center;
+  min-width: 90px;
+}
+.counter-column .value {
+  font-size: clamp(1.5rem, 6vw, 2.6rem);
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(255, 107, 129, 0.12);
+}
+.counter-column .label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #666;
+}
+.sep {
+  color: #b33b52;
+  font-size: 1.4rem;
+  opacity: 0.95;
+  padding: 0 6px;
+}
+.time-value {
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.6rem;
+  color: #333;
+}
+.note {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+}
+.counter-card .pulse {
+  animation: pulse 2000ms ease-in-out infinite;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 400ms ease,
+    box-shadow 400ms ease;
+}
+.gallery img:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+}
+.letter {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+.letter h3 {
+  margin-top: 0;
+  font-family: "Playfair Display", serif;
+}
+footer {
+  text-align: center;
+  margin-top: 18px;
+  color: #555;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes beat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* destaque adicional no contador */
+#counter {
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 250, 250, 0.85)
+  );
+  box-shadow: 0 8px 28px rgba(255, 107, 129, 0.08);
+  display: inline-flex;
+  gap: 18px;
+}
+#counter .unit {
+  min-width: 80px;
+}
+#counter {
+  animation: float 4000ms ease-in-out infinite;
+}
+
+.counter-sweet {
+  text-align: center;
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.counter-sweet .heart {
+  display: inline-block;
+  margin-right: 8px;
+  transform-origin: center center;
+  animation: beat 1300ms ease-in-out infinite;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #fff0f5, #ffeef8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+}
+.loader-content {
+  text-align: center;
+  padding: 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+.loader-heart {
+  font-size: 48px;
+  margin-bottom: 8px;
+  animation: beat 1200ms ease-in-out infinite;
+}
+.loader h2 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", serif;
+  color: var(--accent);
+}
+.loader-text {
+  margin: 0;
+  color: #666;
+}
+.loader.hidden {
+  animation: loaderFade 600ms ease forwards;
+}
+@keyframes loaderFade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+  }
+}
+
+/* Tablet breakpoint: duas colunas de galeria e ajustes de espaçamento */
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .container {
+    padding: 18px 16px;
+  }
+}
+
+/* Pequenas telas: empilhar contador, esconder separadores e ajustar tamanhos */
+@media (max-width: 520px) {
+  .counter {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .counter-column {
+    min-width: auto;
+  }
+  .sep {
+    display: none;
+  }
+  .counter-column .label {
+    font-size: 0.9rem;
+  }
+  .time-value {
+    font-size: 1.4rem;
+  }
+  .gallery img {
+    height: auto;
+  }
+  .hero-text h2 {
+    font-size: 1.2rem;
+  }
+  .subtitle {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  .counter-column .value {
+    font-size: 2.2rem;
+  }
+  .gallery img {
+    height: 180px;
+  }
+  .loader-heart {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .counter {
+    justify-content: center;
+    gap: 10px;
+  }
+  .hero {
+    flex-direction: column;
+  }
+  .counter .unit span {
+    font-size: 2.2rem;
+  }
+}
